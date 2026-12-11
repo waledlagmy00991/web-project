@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الإعدادات والملف الشخصي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Marhey:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style-v2.css" />
+</head>
+<body>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div>
+      <strong>الجمعة، ٤ ديسمبر ٢٠٢٦</strong>
+      <span id="liveClock">• ١١:٣١ م</span>
+    </div>
+    <button class="notif-btn" onclick="alert('لديك إشعاران جديدان')">
+      🔔 الإشعارات <span class="badge">2</span>
+    </button>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="container">
+    <div class="page-title">
+      <h1>الإعدادات</h1>
+    </div>
+
+    <!-- 1. الملف الشخصي -->
+    <section class="card">
+      <h2>الملف الشخصي</h2>
+      <div class="personal-pho">
+        <img id="p-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQosM3prtK4UTYRUANfeEHS9hRQFfql4Qj-lEDyWnNkBw&s=10" alt="الصورة الشخصية">
+        <div>
+          <label class="pho-btn">
+            رفع صورة جديدة
+            <input type="file" id="pho-input" accept="image/*" hidden>
+          </label>
+          <button type="button" class="btn-rm" onclick="removeAvatar()">إزالة الصورة</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label>الاسم الكامل</label>
+          <input type="text" placeholder="أدخل اسمك الكامل">
+        </div>
+
+        <div class="field">
+          <label>البريد الإلكتروني</label>
+          <input type="email" dir="ltr" placeholder="example@gmail.com">
+        </div>
+      </div>
+
+      <!-- القائمة المنسدلة للتخصص / الوضع -->
+      <div class="field">
+        <label>التخصص أو الدور</label>
+        <select id="role-select">
+          <option value="default" selected>الافتراضي </option>
+          <option value="student">وضع الطالب </option>
+          <option value="self-learning">التعلم الذاتي </option>
+        </select>
+      </div>
+
+      <div class="info-save">
+        <span></span>
+        <button class="btn-info-save" onclick="alert('تم حفظ التغييرات بنجاح!')">حفظ التغييرات</button>
+      </div>
+    </section>
+
+    <!-- 2. الإشعارات (On / Off فقط) -->
+    <section class="card">
+      <div class="row-between no-margin">
+        <div>
+          <h2> الإشعارات</h2>
+          <p class="subtitle no-margin">التحكم في تفعيل أو إيقاف إشعارات التطبيق.</p>
+        </div>
+
+        <label class="on-off" for="notifToggle">
+          <input type="checkbox" id="notifToggle" checked onchange="toggleNotifications()">
+          <span class="toggle-track">
+            <span class="toggle-thumb"></span>
+          </span>
+          <span id="notifStatusText" class="toggle-text">يعمل (On)</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 3. المظهر العام -->
+    <section class="card">
+      <h2>المظهر العام (فاتح / داكن)</h2>
+      <br>
+      <div class="grid-2">
+        <div class="option-box selected" id="lightBtn" onclick="setTheme('light')">
+          <div>
+            <strong>الوضع الفاتح</strong>
+          </div>
+        </div>
+
+        <div class="option-box" id="darkBtn" onclick="setTheme('dark')">
+          <div>
+            <strong>الوضع الداكن</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. تسجيل الخروج -->
+    <section class="card danger-card">
+      <div>
+        <h3>تسجيل الخروج</h3>
+      </div>
+      <button class="btn-danger" onclick="alert('تم تسجيل الخروج')">تسجيل الخروج</button>
+    </section>
+  </main>
+
+  <script src="./script-v2.js"></script>
+</body>
+</html>
