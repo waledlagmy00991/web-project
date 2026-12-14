@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساحتي | Mindtag</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- الهيدر العلوي -->
+    <header>
+        <div class="header-box">
+            <div class="logo">
+                <span class="logo-m">M</span>
+                <span>Mindtag</span>
+            </div>
+
+            <nav class="top-nav">
+                <a href="#" class="active">مساحتي</a>
+                <a href="#">جدولي</a>
+                <a href="#">حسابي</a>
+            </nav>
+
+            <div class="badge">
+                <i data-lucide="sparkles" class="icon-xs"></i>
+                <span>حساب شخصي</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- حاوية الصفحة الرئيسية -->
+    <main class="container">
+
+        <!-- 1. عنوان الصفحة -->
+        <section class="page-title-row">
+            <div>
+                <h1>مساء الخير</h1>
+            </div>
+            <button class="icon-square-btn" id="audio-btn" title="اسمع الملخص الصوتي">
+                <i data-lucide="volume-2" class="icon-md"></i>
+            </button>
+        </section>
+
+        <!-- 2. كارت الإحصائيات العريض -->
+        <section class="wide-card">
+            <div class="stats-row">
+                <div class="stat-box">
+                    <b class="red" id="overdue-num">1</b>
+                    <span>مهام متأخرة</span>
+                </div>
+                <div class="divider"></div>
+                <div class="stat-box">
+                    <b id="today-num">1</b>
+                    <span>مهام النهاردة</span>
+                </div>
+                <div class="divider"></div>
+                <div class="stat-box">
+                    <b>3</b>
+                    <span>جديدة النهاردة</span>
+                </div>
+            </div>
+
+            <button class="btn-outline" id="audio-text-btn">
+                <i data-lucide="volume-2" class="icon-sm"></i>
+                <span id="audio-label">اسمع الملخص الصوتي</span>
+            </button>
+        </section>
+
+        <!-- 3. قسم المهام المتأخرة والأولوية -->
+        <section class="section-block">
+            <div class="col-header">
+                <h2>المهام المتأخرة والأولوية</h2>
+            </div>
+
+            <!-- كارت المهمة البارزة -->
+            <div class="item-card featured" id="main-task">
+                <div class="item-info">
+                    <span class="tag-red">
+                        <i data-lucide="alert-circle" class="icon-xs"></i>
+                        متأخرة من الأحد 13 ديسمبر
+                    </span>
+                    <h3>تسليم تكليف الجامعة</h3>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-black" id="done-btn">
+                        <i data-lucide="check" class="icon-sm"></i>
+                        <span>خلصتها</span>
+                    </button>
+                    <button class="btn-outline">افتح القوائم</button>
+                </div>
+            </div>
+
+            <!-- عنصر القائمة المتأخرة -->
+            <div class="item-card" id="overdue-item">
+                <div class="item-right">
+                    <div class="icon-circle">
+                        <i data-lucide="alert-circle" class="icon-md"></i>
+                    </div>
+                    <div>
+                        <h4>تسليم تكليف الجامعة</h4>
+                        <p>موعد التسليم: الأحد 13 ديسمبر</p>
+                    </div>
+                </div>
+                <i data-lucide="chevron-left" class="arrow-icon"></i>
+            </div>
+        </section>
+
+        <!-- 4. قسم مهام النهاردة -->
+        <section class="section-block">
+            <div class="col-header">
+                <h2>مهام النهاردة (<span id="today-count">1</span>)</h2>
+            </div>
+
+            <div id="today-list" class="tasks-stack">
+                <div class="item-card">
+                    <div class="item-right">
+                        <div class="icon-circle">
+                            <i data-lucide="book-open" class="icon-md"></i>
+                        </div>
+                        <div>
+                            <h4>مذاكرة محاضرة الشبكات</h4>
+                            <p>الموعد: الساعة 5 مساءً</p>
+                        </div>
+                    </div>
+                    <i data-lucide="chevron-left" class="arrow-icon"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. كارت الالتقاط السريع -->
+        <section class="wide-card capture-card">
+            <div class="item-right">
+                <div class="icon-circle">
+                    <i data-lucide="zap" class="icon-md"></i>
+                </div>
+                <div>
+                    <h3>التقاط سريع</h3>
+                </div>
+            </div>
+
+            <div class="capture-form">
+                <input type="text" id="task-input" placeholder="اكتب مهمة أو موعد...">
+                <button class="mic-btn" id="add-btn">
+                    <i data-lucide="mic" class="icon-sm"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
